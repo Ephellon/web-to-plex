@@ -2732,17 +2732,8 @@ $('.checkbox', true)
 					else
 						new Notification('update', 'Decompressing data...', 3000, () => new Notification('update', 'Decompressed', 3000), false);
 
-					let options = getOptionValues();
-
+					// The next save writes `__caught` and `__theme` (de)compressed (getOptionValues); nothing to convert here (S25)
 					Recall.ToggleConfigurationAvailability(enabled);
-
-					for(let name in options)
-						if(/^__/.test(name)) {
-							if(!self.checked)
-								options[name] = compress(zip(BWT(options[name])));
-							else
-								options[name] = iBWT(unzip(decompress(options[name])));
-						}
 					break;
 
 				case 'extension-branch-type':
