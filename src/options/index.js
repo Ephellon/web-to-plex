@@ -231,6 +231,30 @@ let __caught = {
 // The theme classes
 	__theme = {};
 
+// IDs the content scripts save while this page is open (utils.js `CAUGHT.bump`) join the session copy, so a later save
+// keeps them instead of writing back the copy read at load (S13)
+chrome.storage.onChanged.addListener(changes => {
+	let value = changes.__caught && changes.__caught.newValue;
+
+	if(!value)
+		return;
+
+	try {
+		let caught;
+
+		try {
+			caught = JSON.parse(value);
+		} catch(error) {
+			caught = JSON.parse(unxip(value)); // Saved with UseLZW on
+		}
+
+		for(let key in __caught)
+			__caught[key] = [...__caught[key], ...(caught[key] || [])];
+	} catch(error) {
+		/* Not a list of IDs */
+	}
+});
+
 // Icon Markers
 let MARKERS = [
 	// yes
