@@ -1070,7 +1070,9 @@ let INITIALIZE = (async date => {
 
 						Update(type, options, postToo);
 
-						self.remove();
+						// The frame saves a second after it loads (options/index.js `~save`), then posts INITIALIZE, which
+						// removes it. Removing it here, on load, stopped the save every time (S12). It gives up after 11 s
+						setTimeout(() => self.remove(), 15000);
 
 						return;
 					},
@@ -3355,6 +3357,8 @@ let INITIALIZE = (async date => {
 			if(!request.source || request.source.top !== top)
 				return false;
 
+			let { source } = request;
+
 			request = request.data;
 
 			// Only Web to Plex message shapes; anything else used to raise an error notification
@@ -3407,6 +3411,20 @@ let INITIALIZE = (async date => {
 						UTILS_TERMINAL.WARN('Permission Request:', data);
 						new Prompt('permission', data);
 					}
+					return true;
+
+				case 'INITIALIZE':
+					// The hidden options frame (sFrame) saved the configuration: start over with it (S12). Only that frame
+					let frame = document.querySelector('#web-to-plex-sframe');
+
+					if(!frame || source !== frame.contentWindow)
+						return false;
+
+					frame.remove();
+					document.queryBy('.web-to-plex-button').map(e => e.remove());
+					await ParsedOptions();
+					INITIALIZE(new Date);
+					init && init();
 					return true;
 
 				default:

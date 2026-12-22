@@ -2960,7 +2960,8 @@ if(hash.length > 1)
 				if(__servers__.value) {
 					await saveOptions();
 
-					return window.postMessage({ type: 'INITIALIZE' });
+					// To the page that opened this frame (utils.js), not to this frame itself, where nothing listens (S12)
+					return parent.postMessage({ type: 'INITIALIZE' }, '*');
 				}
 
 				if(++tries < 20)
