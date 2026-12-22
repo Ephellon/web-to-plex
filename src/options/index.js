@@ -2643,18 +2643,15 @@ addListener($('#json_set'), 'mouseup', event => {
 	new Notification('info', 'Copy the configuration data somewhere safe, use it to restore your options');
 });
 
-/* Erase Cached Searches */
+/* Erase Cached Searches. Script permissions (`~/cache/has/*`, `~/cache/get/*`) are kept, and nothing is saved, so no
+ * save prompt can appear (S33) */
 addListener($('#erase_cache'), 'mouseup', event => {
-	let options = JSON.stringify(getOptionValues());
-
 	new Notification('info', 'Clearing...', 3000);
 	storage.get(null, items => {
 		for(let item in items)
-			if(/^~\/cache\//i.test(item))
+			if(/^~\/cache\/(?!(has|get)\/)/i.test(item))
 				storage.remove(item);
 	});
-
-	saveOptions();
 });
 
 /* Erase ALL Settings */
