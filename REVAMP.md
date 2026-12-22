@@ -10,7 +10,7 @@ build, plus a scripting language for user rules (Phase 7). Playbook: `CONVERTING
 | Base | `beta-branch` @ `3a89875`, tagged `pre-revamp` (local; the tag push was refused with HTTP 403) |
 | Dev branch | `claude/extension-rewrite-features-b4afna` (Ephellon/web-to-plex) |
 | Phase | 0-2 done. 3: MV3 build live-checked; round fixes F1, app.trakt.tv, IMDb landed (IMDb awaits an owner live check) |
-| Budget | Round 15 from 07:40 UTC 2026-12-22: 5 fixes (1 left from round 14 + bump 4) Spent (0/5) |
+| Budget | Round 15 from 07:40 UTC 2026-12-22: 5 fixes (1 left from round 14 + bump 4) Spent (5/5) at 08:25 UTC |
 | Offser rules share | `w2p-live-rules` (`common.md`) |
 
 ## Phases
@@ -114,4 +114,4 @@ unusable on Chromium. The MV3 conversion in Phase 3 is the top priority.
 | 2026-10-08 | `w2p-fix-o3` | subordinate (`webtoplex-subo`) | O3 owner report: site API-access grant reloads page, re-prompts, not saved: applied, 197/197 tests |
 | 2026-10-08 | `w2p-fix-o3b` | subordinate (`webtoplex-subo`) | O3 not fixed live (webtoplex.github.io/web/?movie=567): headed debug with owner sign-in: no code fault; owner folder was pre-O3 (`2db2896`), synced to `81a24f5`; live pass (Allow saved, no prompt on 3 reloads + new tab) |
 | 2026-12-22 | `w2p-round14` | subordinate (`webtoplex-subo`) | Round 14: S31, S26, S33, T25, S13, S10, S25 fixed (217/217); S15, S14, S4, S20, S27, S1+S32 moot (already fixed) |
-| 2026-12-22 | `w2p-round15` | subordinate (`webtoplex-subo`) | (posted) K1 Kitsu, S31b popup logos, S18, S11, S5; spares S2, S3, S12, T26, T22 |
+| 2026-12-22 | `w2p-round15` | subordinate (`webtoplex-subo`) | Round 15: K1 Kitsu (kitsu.app), S31b logos (MAL, Toloka; Free Movies Cinema bot-walled, keeps placeholder), S12, T26, T22 fixed (239/239); S18, S11, S5, S2, S3 moot |

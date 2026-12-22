@@ -506,3 +506,12 @@ All four manager-made changes pass live: sidebar dot (5.7 px gap), IP check (`ch
 - ~~**S10**~~ `StoragePathList` reads legacy single-string/object `watcherStoragePaths`.
 - ~~**S25**~~ dead LZW-toggle recompression removed.
 - Moot (already fixed): S15 (`d3fdba7`), S14 (`037ce38`), S4, S20, S27, S1+S32 (`b0144f5`).
+
+## Round 15 (`w2p-round15`)
+
+- ~~**K1**~~ Kitsu moved to `kitsu.app`: plugin rewritten on JSON-LD `CreativeWorkSeries` + `og:type`; year is the first aired date; OVA/special/music → `-1`. Old `kitsu.io` host dropped (it only redirects). Users who enabled Kitsu must toggle it once to grant `kitsu.app`.
+- ~~**S31b**~~ real logos for MyAnimeList and Toloka (site favicons, 128×128). Free Movies Cinema serves only a bot-check page; it keeps `img/null.png` until a logo is supplied by hand.
+- ~~**S12**~~ hidden options frame is no longer removed on load; `~save` posts `INITIALIZE` to the parent, which accepts it only from `#web-to-plex-sframe`. Not checked live.
+- ~~**T26**~~ webtoplex login pre-fill: null-safe, no discarded `return -1`.
+- ~~**T22**~~ `download/*.js` run `check` at once when `readyState == 'complete'`, else one `load` listener; page `body.onload` untouched.
+- Moot (already fixed): S18 (`46c4055`), S11 (`f89a55c`), S5 (`5e7aff5`), S2 (`abc46bb`), S3 (`4930aed`).
