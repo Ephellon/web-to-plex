@@ -128,7 +128,7 @@ let terminal =
 
 let check;
 
-check = document.body.onload = event => {
+check = event => {
 	let loading = document.querySelector('.loading');
 
 	if(!loading) {
@@ -144,3 +144,6 @@ check = document.body.onload = event => {
 		setTimeout(check, 500);
 	}
 };
+
+// T22: at document_idle the frame's load event may already have fired, and body.onload is the page's own
+document.readyState == 'complete'? check(): addEventListener('load', check, { once: true });
