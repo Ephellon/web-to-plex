@@ -27,7 +27,7 @@ export const PLUGINS = [
     { name: 'myshows', file: 'cloud/plugin/myshows.js', url: '*://*.myshows.me/view/\\d+/*' },
     { name: 'redbox', file: 'cloud/plugin/redbox.js', url: '*://*.redbox.com/(ondemand-)?(movies|tvshows)/(?!featured|$)' },
     { name: 'snagfilms', file: 'cloud/plugin/snagfilms.js', url: '*://*.snagfilms.com/(films?|shows?)/*' },
-    { name: 'toloka', file: 'cloud/plugin/toloka.js', url: '*://*.toloka.to/*' },
+    { name: 'toloka', file: 'cloud/plugin/toloka.js', url: '*://*.toloka.to/t\\d+' },
 ];
 
 // The style sheets every site gets for the button (manifest content_scripts, minus the site's own)

@@ -9,7 +9,8 @@
 // REQUIRED [plugin:object]: The plugin object
 let plugin = {
 	// REQUIRED [plugin.url]: this is what you ask Web to Plex access to; currently limited to a single domain
-	"url": "*://*.toloka.to/*",
+	// Topic pages only (`/t702563`); the forum index, sections and search have no release heading (T25)
+	"url": "*://*.toloka.to/t\\d+",
 
 	// REQUIRED [plugin.init]: this is what Web to Plex will call on when the url is detected
 	// it will always be fired after the page and Web to Plex have been loaded
