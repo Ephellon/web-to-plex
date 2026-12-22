@@ -49,17 +49,11 @@ let script = {
 	"getID": (provider) => $(`#${provider}`).first?.textContent,
 };
 
+// Pre-fill the TMDb key on the login page. The `url` glob already keeps the script itself off that page; the `return -1`s
+// this callback had were discarded by setTimeout and stopped nothing (T26)
 setTimeout(() => {
-	let login = /\blogin\b/.test(location.pathname),
-		apikey = $('#apikey').first;
+	let apikey = $('#apikey').first;
 
-	if(login && configuration.TMDbAPI && !apikey.value) {
+	if(/\blogin\b/.test(location.pathname) && configuration.TMDbAPI && apikey && !apikey.value)
 		apikey.value = configuration.TMDbAPI;
-
-		return -1;
-		// no longer needed to run
-	} else if(login) {
-		return -1;
-		// don't run on the login page
-	}
 }, 1000);
