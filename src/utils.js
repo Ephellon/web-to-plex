@@ -375,6 +375,18 @@ let INITIALIZE = (async date => {
 		}
 	}
 
+	/**
+	 * A saved `<svc>StoragePaths` value as a list of `{ path, id }` (S10). Watcher's was once saved as one path string or
+	 * one object, and `.map` threw on it until the options were saved again.
+	 * @param {string} json - The saved value
+	 * @returns {object[]} The folders
+	 */
+	function StoragePathList(json) {
+		let paths = JSON.parse(json || '[]');
+
+		return [].concat(paths == null? []: paths).map(item => (typeof item == 'string'? { path: item, id: 0 }: item));
+	}
+
 	class Prompt {
 		constructor(prompt_type, options, callback = () => {}, container = document.body) {
 			let prompt, remove,
@@ -423,7 +435,7 @@ let INITIALIZE = (async date => {
 					)
 				},
 				locations = {
-					movie: JSON.parse(
+					movie: StoragePathList(
 						__CONFIG__.usingRadarr?
 							__CONFIG__.radarrStoragePaths:
 						__CONFIG__.usingWatcher?
