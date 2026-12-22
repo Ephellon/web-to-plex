@@ -73,7 +73,7 @@ test('match patterns come from the url glob host; inner wildcards need listed ho
 test('a registration loads the runtime, the plugin, then its boot stub, with the button style sheets', () => {
     assert.deepEqual(Registration(PLUGINS.find(plugin => plugin.name == 'kitsu')), {
         id: 'plugin-kitsu',
-        matches: ['*://*.kitsu.io/*'],
+        matches: ['*://*.kitsu.app/*'],
         js: ['utils.js', 'helpers.js', 'site-runner.js', 'cloud/plugin/kitsu.js', 'sites/plugin-boot/kitsu.js'],
         css: PLUGIN_CSS,
         runAt: 'document_idle',
@@ -82,7 +82,7 @@ test('a registration loads the runtime, the plugin, then its boot stub, with the
 
 test('SyncPlugins registers enabled plugins with granted hosts only, and follows changes', async() => {
     const options = { plugin_kitsu: true, plugin_myanimelist: true, plugin_toloka: false, plugin_redbox: true, builtin_imdb: true }
-        , granted = ['*://*.kitsu.io/*', '*://*.myanimelist.net/*', '*://*.toloka.to/*'];
+        , granted = ['*://*.kitsu.app/*', '*://*.myanimelist.net/*', '*://*.toloka.to/*'];
 
     const { chrome, registry, calls } = FakeChrome(options, granted);
 

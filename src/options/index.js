@@ -2499,7 +2499,7 @@ let plugins = {
 	'My Anime List': 'https://myanimelist.net/',
 	'My Shows': 'https://myshows.me/',
 	'Redbox': 'https://www.redbox.com/',
-	'Kitsu': 'https://kitsu.io/',
+	'Kitsu': 'https://kitsu.app/',
 	'Go': 'https://freeform.go.com/',
 	'SnagFilms': 'http://snagfilms.com/',
 	'Free Movies Cinema': 'https://freemoviescinema.com/',

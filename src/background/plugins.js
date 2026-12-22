@@ -3,8 +3,8 @@
  * catch-all content script and plugn.js; MV3 registers each enabled plugin, on the hosts the user granted, with
  * `chrome.scripting.registerContentScripts`.
  *
- * Matches come from the host part of each plugin's `url` glob (`MatchesFor`): `*://*.kitsu.io/anime/*` becomes
- * `*://*.kitsu.io/*`. The path stays with the glob, which lib/site-runner.js still checks on every run. A host with a
+ * Matches come from the host part of each plugin's `url` glob (`MatchesFor`): `*://*.kitsu.app/anime/*` becomes
+ * `*://*.kitsu.app/*`. The path stays with the glob, which lib/site-runner.js still checks on every run. A host with a
  * wildcard anywhere but in front (`*.indomovietv.*`) is no match pattern, so such a plugin lists its hosts itself.
  */
 
@@ -22,7 +22,7 @@ export const PLUGINS = [
         // The options page's own list of its domains
         hosts: ['*.indomovietv.club', '*.indomovietv.org', '*.indomovietv.net'],
     },
-    { name: 'kitsu', file: 'cloud/plugin/kitsu.js', url: '*://*.kitsu.io/anime/*' },
+    { name: 'kitsu', file: 'cloud/plugin/kitsu.js', url: '*://*.kitsu.app/anime/*' },
     { name: 'myanimelist', file: 'cloud/plugin/myanimelist.js', url: '*://*.myanimelist.net/anime/\\d+/*' },
     { name: 'myshows', file: 'cloud/plugin/myshows.js', url: '*://*.myshows.me/view/\\d+/*' },
     { name: 'redbox', file: 'cloud/plugin/redbox.js', url: '*://*.redbox.com/(ondemand-)?(movies|tvshows)/(?!featured|$)' },
@@ -38,7 +38,7 @@ const PREFIX = 'plugin-';
 /**
  * The match patterns for a plugin.
  * @param {object} plugin - A `PLUGINS` entry
- * @returns {string[]} Patterns such as `*://*.kitsu.io/*`; empty when the host cannot be one
+ * @returns {string[]} Patterns such as `*://*.kitsu.app/*`; empty when the host cannot be one
  */
 export function MatchesFor({ url, hosts }) {
     const host = hosts ?? [/^[^:]+:\/\/([^/]+)/.exec(url)?.[1]];

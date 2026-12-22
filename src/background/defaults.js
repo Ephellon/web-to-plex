@@ -25,7 +25,7 @@ export const DOMAINS = [
     'trakt.tv', 'app.trakt.tv', 'tubitv.com', 'tvmaze.com', 'thetvdb.com', 'verizon.com', 'vrv.co', 'vudu.com', 'vumoo.to',
     'webtoplex.github.io', 'ephellon.github.io', 'youtube.com',
     'foxsearchlight.com', 'freemoviescinema.com', 'freeform.go.com', 'indomovietv.club', 'indomovietv.org',
-    'indomovietv.net', 'kitsu.io', 'metacritic.com', 'myanimelist.net', 'myshows.me', 'redbox.com', 'snagfilms.com',
+    'indomovietv.net', 'kitsu.app', 'metacritic.com', 'myanimelist.net', 'myshows.me', 'redbox.com', 'snagfilms.com',
     'toloka.to',
 ];
 
