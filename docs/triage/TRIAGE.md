@@ -495,3 +495,14 @@ All four manager-made changes pass live: sidebar dot (5.7 px gap), IP check (`ch
 ## O3 (`w2p-fix-o3`, owner report)
 
 - ~~**O3**~~ granting a site's API access reloaded the page and re-prompted. Root cause: the grant was read through the page's filtered configuration, which hides `~/cache/` keys until a grant exists, so a saved grant was never seen; plus a forced reload, unawaited callback-style saves, re-init on every message, and the prompt firing before the URL check. Now: grant read from `chrome.storage`, saves awaited, applied in place (no reload), re-run only on a changed answer. Only `cloud/webtoplex.js` asks. Live: accept → 0 reloads, no prompt over 3 loads; deny persists. Reopen closed (`w2p-fix-o3b`): owner's folder was still on `2db2896` (pre-O3); after sync to `81a24f5`, live headed with owner: one prompt, Allow saved, no prompt on 3 reloads or a new tab.
+
+## Round 14 (`w2p-round14`)
+
+- ~~**S31**~~ popup: Google tile replaces showRSS; new Free Movies Cinema, MyAnimeList, Toloka tiles (placeholder `img/null.png` logos; real logos are a separate asset task).
+- ~~**S26**~~ options logger starts quiet; `SetTerminal` follows the saved `DeveloperMode` after restore.
+- ~~**S33**~~ Erase cache keeps `~/cache/has/*` and `~/cache/get/*` and no longer calls `saveOptions`.
+- ~~**T25**~~ Toloka plugin glob `*://*.toloka.to/t\d+` (topic pages only); host pattern unchanged.
+- ~~**S13**~~ `storage.onChanged` merges `__caught` saved while the options page is open (plain or LZW).
+- ~~**S10**~~ `StoragePathList` reads legacy single-string/object `watcherStoragePaths`.
+- ~~**S25**~~ dead LZW-toggle recompression removed.
+- Moot (already fixed): S15 (`d3fdba7`), S14 (`037ce38`), S4, S20, S27, S1+S32 (`b0144f5`).

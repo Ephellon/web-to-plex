@@ -10,7 +10,7 @@ build, plus a scripting language for user rules (Phase 7). Playbook: `CONVERTING
 | Base | `beta-branch` @ `3a89875`, tagged `pre-revamp` (local; the tag push was refused with HTTP 403) |
 | Dev branch | `claude/extension-rewrite-features-b4afna` (Ephellon/web-to-plex) |
 | Phase | 0-2 done. 3: MV3 build live-checked; round fixes F1, app.trakt.tv, IMDb landed (IMDb awaits an owner live check) |
-| Budget | Round 14 from 06:56 UTC 2026-12-22: 8 fixes or 4 hours Spent (0/8) |
+| Budget | Round 14 from 06:56 UTC 2026-12-22: 8 fixes or 4 hours Spent (7/8) at 07:30 UTC; every live id on the list done |
 | Offser rules share | `w2p-live-rules` (`common.md`) |
 
 ## Phases
@@ -113,3 +113,4 @@ unusable on Chromium. The MV3 conversion in Phase 3 is the top priority.
 | 2026-10-07 | `w2p-fix-round13` | subordinate (`webtoplex-subo`) | YouTube year; options page: token guards, Ombi disabled/servers, CouchPotato auth, Plex sign-in spinner, Reset, client ID; O2 Ombi prefill of Radarr/Sonarr (owner report): all applied, 191/191 tests |
 | 2026-10-08 | `w2p-fix-o3` | subordinate (`webtoplex-subo`) | O3 owner report: site API-access grant reloads page, re-prompts, not saved: applied, 197/197 tests |
 | 2026-10-08 | `w2p-fix-o3b` | subordinate (`webtoplex-subo`) | O3 not fixed live (webtoplex.github.io/web/?movie=567): headed debug with owner sign-in: no code fault; owner folder was pre-O3 (`2db2896`), synced to `81a24f5`; live pass (Allow saved, no prompt on 3 reloads + new tab) |
+| 2026-12-22 | `w2p-round14` | subordinate (`webtoplex-subo`) | Round 14: S31, S26, S33, T25, S13, S10, S25 fixed (217/217); S15, S14, S4, S20, S27, S1+S32 moot (already fixed) |
