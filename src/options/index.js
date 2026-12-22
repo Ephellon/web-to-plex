@@ -207,12 +207,19 @@ let PlexServers = [],
 	ServerID = null,
 	ClientID = null,
 	manifest = chrome.runtime.getManifest(),
-	terminal = // See #3
-		(DEVELOPER_MODE = $('[data-option="DeveloperMode"]').checked)?
-			console:
-		{ error: m => m, info: m => m, log: m => m, warn: m => m, group: m => m, groupEnd: m => m };
+	QUIET_TERMINAL = { error: m => m, info: m => m, log: m => m, warn: m => m, group: m => m, groupEnd: m => m },
+	terminal = QUIET_TERMINAL; // See #3; switched by SetTerminal once the saved options are read
 
 chrome.manifest = manifest;
+
+/**
+ * Picks the page's logger from the saved `DeveloperMode` (S26). It used to read the checkbox at load, before
+ * `restoreOptions`, and that box is checked in the HTML, so the page always logged.
+ * @param {boolean} on - The saved `DeveloperMode`
+ */
+function SetTerminal(on) {
+	terminal = (DEVELOPER_MODE = on === true)? console: QUIET_TERMINAL;
+}
 
 // Not really important variables
 // The "caught" IDs (already asked for in managers)
@@ -2201,6 +2208,8 @@ function restoreOptions(OPTIONS) {
 					el.ondblclick = event => el.value = el.getAttribute('save');
 			}
 		});
+
+		SetTerminal(items.DeveloperMode);
 
 		let refreshing = true;
 
